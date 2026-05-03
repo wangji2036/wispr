@@ -1,0 +1,30 @@
+# Secrets & per-machine config
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Build artifacts
+build/
+dist/
+installer_output/
+
+# Recordings (don't commit user audio)
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
