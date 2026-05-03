@@ -11,7 +11,7 @@ class MainWindow(QMainWindow):
     """Main control window. Closing minimizes to tray (does not quit)."""
 
     def __init__(self, hotkey_name: str, on_toggle_engine, on_minimize, on_quit,
-                 on_open_vocab=None):
+                 on_open_vocab=None, on_open_settings=None):
         super().__init__()
         self.setWindowTitle("AJi Wispr — 听写")
         self.setWindowIcon(_build_mic_icon(64))
@@ -21,6 +21,7 @@ class MainWindow(QMainWindow):
         self._on_minimize = on_minimize
         self._on_quit = on_quit
         self._on_open_vocab = on_open_vocab
+        self._on_open_settings = on_open_settings
         self._engine_active = True
 
         central = QWidget()
@@ -53,12 +54,16 @@ class MainWindow(QMainWindow):
         h.addWidget(self.btn_quit)
         v.addLayout(h)
 
-        # Vocab editor row
+        # Vocab + settings row
         h2 = QHBoxLayout()
         self.btn_vocab = QPushButton("📝 打开词库 (vocab.txt)")
         self.btn_vocab.setMinimumHeight(28)
         self.btn_vocab.clicked.connect(lambda: self._on_open_vocab() if self._on_open_vocab else None)
+        self.btn_settings = QPushButton("⚙️ 设置 (API Key 等)")
+        self.btn_settings.setMinimumHeight(28)
+        self.btn_settings.clicked.connect(lambda: self._on_open_settings() if self._on_open_settings else None)
         h2.addWidget(self.btn_vocab)
+        h2.addWidget(self.btn_settings)
         v.addLayout(h2)
 
         v.addWidget(QLabel("最近一次转写:"))

@@ -1,7 +1,7 @@
 ; AJi Wispr - Inno Setup installer script
 
 #define MyAppName "AJi Wispr"
-#define MyAppVersion "0.2.0"
+#define MyAppVersion "0.3.0"
 #define MyAppPublisher "AJi"
 #define MyAppExeName "AJi_Wispr.exe"
 

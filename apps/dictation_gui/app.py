@@ -13,6 +13,7 @@ from apps.dictation.engine import DictationEngine, HOTKEY_MAP, DEFAULT_POLISH_MI
 from transcribe_core.vocab import ensure_vocab_file
 from apps.dictation_gui.main_window import MainWindow
 from apps.dictation_gui.overlay import RecordingOverlay
+from apps.dictation_gui.settings_dialog import SettingsDialog
 from apps.dictation_gui.tray import Tray
 
 
@@ -71,6 +72,7 @@ class DictationGuiApp:
             on_minimize=self._minimize_to_tray,
             on_quit=self._quit,
             on_open_vocab=self._open_vocab_file,
+            on_open_settings=self._open_settings,
         )
         self.tray = Tray(
             on_show_main=self._show_main,
@@ -119,6 +121,10 @@ class DictationGuiApp:
     def _toggle_engine(self):
         if self._engine_active: self._stop_engine()
         else: self._start_engine()
+
+    def _open_settings(self):
+        dlg = SettingsDialog(parent=self.window)
+        dlg.exec()
 
     def _open_vocab_file(self):
         """Create vocab.txt with template if missing, then open in default editor."""
